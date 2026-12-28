@@ -1,0 +1,32 @@
+{
+  "name": "monitor-web-vitals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mede LCP, INP e CLS de visitas reais e mostra a evolução por versão",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/build.mjs --dev",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/servidor.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test testes/unidade/*.test.ts",
+    "test:banco": "tsx --test testes/banco/*.test.ts",
+    "test:e2e": "tsx --test --test-concurrency=1 testes/e2e/*.test.ts"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "web-vitals": "6.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "tsx": "4.23.12",
+    "typescript": "6.0.3"
+  }
+}

@@ -12,6 +12,8 @@ A imagem usa dados fictícios, os mesmos do endereço do painel com `?exemplo` n
 2. Uma função no **PostgreSQL** do Supabase valida, aplica uma cota diária e guarda por 90 dias.
 3. O **painel** mostra o percentil 75 por dia e compara cada versão com a anterior.
 
+A biblioteca descarta de propósito o carregamento de páginas abertas em segundo plano, porque o tempo delas não representa o que a pessoa vê.
+
 O painel só compara versões com pelo menos 20 medições cada, para não chamar acaso de melhora.
 
 ## Como medir um app

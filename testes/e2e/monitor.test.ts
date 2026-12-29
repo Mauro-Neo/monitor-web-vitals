@@ -24,16 +24,21 @@ before(async () => {
   // Responde como a API do Supabase, com o PostgreSQL de verdade por trás.
   servidores.push(
     createServer(async (pedido, resposta) => {
+      const registro = pedido.url?.includes('/monitor_registrar')
+      // Um preflight não termina a tempo com a página fechando, então aqui ele nunca é respondido.
+      if (registro && pedido.method === 'OPTIONS') return
       resposta.setHeader('Access-Control-Allow-Origin', '*')
       resposta.setHeader('Access-Control-Allow-Headers', 'apikey, content-type')
       if (pedido.method === 'OPTIONS') return void resposta.end()
       let corpo = ''
       for await (const parte of pedido) corpo += String(parte)
-      const dados = JSON.parse(corpo)
-      if (pedido.url?.endsWith('/monitor_registrar')) {
-        banco.registrar(dados.carga)
+      if (registro) {
+        const formulario = pedido.headers['content-type']?.startsWith('application/x-www-form-urlencoded')
+        const carga = formulario ? JSON.parse(new URLSearchParams(corpo).get('carga') ?? '') : JSON.parse(corpo).carga
+        banco.registrar(carga)
         return void resposta.writeHead(204).end()
       }
+      const dados = JSON.parse(corpo)
       resposta.setHeader('Content-Type', 'application/json')
       resposta.end(JSON.stringify(banco.resumir(dados.nome_app, dados.dias, dados.tipo_aparelho)))
     }).listen(4191),

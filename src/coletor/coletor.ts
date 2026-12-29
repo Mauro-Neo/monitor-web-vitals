@@ -32,12 +32,13 @@ export function medir({ app, versao, url, chavePublicavel }: Opcoes): void {
       medicoes: [...porEnviar.values()].slice(0, 20),
     }
     porEnviar.clear()
-    // keepalive deixa o envio terminar com a página já fechada. Uma falha aqui não pode afetar o app.
-    fetch(`${url}/rest/v1/rpc/monitor_registrar`, {
+    // keepalive deixa o envio terminar com a página já fechada, mas um preflight de CORS não termina a
+    // tempo. Por isso vai como formulário e com a chave, que é pública, no endereço: JSON ou um
+    // cabeçalho próprio exigiriam o preflight. Uma falha aqui não pode afetar o app.
+    fetch(`${url}/rest/v1/rpc/monitor_registrar?apikey=${encodeURIComponent(chavePublicavel)}`, {
       method: 'POST',
       keepalive: true,
-      headers: { apikey: chavePublicavel, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ carga }),
+      body: new URLSearchParams({ carga: JSON.stringify(carga) }),
     }).catch(() => {})
   })
 }

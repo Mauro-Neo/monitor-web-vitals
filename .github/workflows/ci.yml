@@ -27,8 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Trocar por "npm ci" assim que o package-lock.json estiver no repositório.
-      - run: npm install
+          cache: npm
+      - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npx playwright install --with-deps chromium
